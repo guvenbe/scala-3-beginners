@@ -105,4 +105,7 @@ object Functions {
     println(fibonacci(5))
     println(isPrime(7))
   }
+
+  def factorialTail(n: Int): Int =
+    if (n == 0) 1 else n * factorialTail(n - 1)
 }

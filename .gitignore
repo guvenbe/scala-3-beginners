@@ -148,3 +148,15 @@ project/plugins/project/
 ### Scala ###
 
 # End of https://www.toptal.com/developers/gitignore/api/scala,sbt,intellij,java
+
+### Metals / Bloop (Neovim, VS Code) ###
+.metals/
+.bloop/
+.vscode/
+project/metals.sbt
+project/project/
+
+### Personal IDE plugin settings ###
+.idea/aws.xml
+.idea/easycode.ignore
+.idea/material_theme_project_new.xml
