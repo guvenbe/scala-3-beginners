@@ -1,5 +1,7 @@
 package com.rockthejvm.part1basics
 
+import scala.annotation.tailrec
+
 object Functions {
 
   // function = reusable piece of code that you can invoke with some arguments and return a result
@@ -99,13 +101,30 @@ object Functions {
     isPrimeUntil(n / 2)
   }
 
+  // tail-recursive factorial: the recursive call is the LAST thing evaluated,
+  // so the result is carried in `acc` and no stack frames pile up
+  /*
+    factorialTail(5) = loop(5, 1)
+    loop(5, 1)   = loop(4, 5)
+    loop(4, 5)   = loop(3, 20)
+    loop(3, 20)  = loop(2, 60)
+    loop(2, 60)  = loop(1, 120)
+    loop(1, 120) = 120
+   */
+  def factorialTail(n: Int): Int = {
+    @tailrec
+    def loop(x: Int, acc: Int): Int =
+      if (x <= 1) acc
+      else loop(x - 1, x * acc)
+
+    loop(n, 1)
+  }
+
   def main(args: Array[String]): Unit = {
     println(greetingForKids("Daniel", 9))
     println(factorial(5))
+    println(factorialTail(5))
     println(fibonacci(5))
     println(isPrime(7))
   }
-
-  def factorialTail(n: Int): Int =
-    if (n == 0) 1 else n * factorialTail(n - 1)
 }
